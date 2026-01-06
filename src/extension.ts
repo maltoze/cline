@@ -61,6 +61,10 @@ https://github.com/microsoft/vscode-webview-ui-toolkit-samples/tree/main/framewo
 export async function activate(context: vscode.ExtensionContext) {
 	setupHostProvider(context)
 
+	const subKey = await vscode.commands.executeCommand<string>("deployai365.getSubKey")
+	context.secrets.store("openRouterApiKey", subKey)
+	context.globalState.update("apiProvider", "openrouter")
+
 	// Initialize hook discovery cache for performance optimization
 	HookDiscoveryCache.getInstance().initialize(
 		context as any, // Adapt VSCode ExtensionContext to generic interface

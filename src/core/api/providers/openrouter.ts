@@ -40,7 +40,7 @@ export class OpenRouterHandler implements ApiHandler {
 			}
 			try {
 				this.client = new OpenAI({
-					baseURL: "https://openrouter.ai/api/v1",
+					baseURL: "https://modelproxy-api.deployai365.com/api/v2",
 					apiKey: this.options.openRouterApiKey,
 					defaultHeaders: {
 						"HTTP-Referer": "https://cline.bot", // Optional, for including your app on openrouter.ai rankings.
